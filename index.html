@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal TKA SMP • Bahasa Indonesia (Tahap 1) | pakwaronline.com</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Kustomisasi scrollbar halus & tampilan ramah iframe */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .stimulus-box::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .stimulus-box::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- TOP BAR RINGKAS (RAMAH IFRAME) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center font-display font-extrabold text-sm shadow-sm">
+          TKA
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-tight">
+            Persiapan TKA SMP • Bahasa Indonesia
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 flex items-center gap-1.5">
+            <span>Tahap 1 (15 Soal)</span>
+            <span>•</span>
+            <a href="https://www.pakwaronline.com" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline font-medium">pakwaronline.com</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- STATUS BAR SAAT AKTIF MENGERJAKAN -->
+      <div id="active-header-controls" class="hidden items-center gap-2 sm:gap-3">
+        <span id="mode-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+          Mode Latihan
+        </span>
+        <div id="timer-badge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 font-mono">
+          <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span id="timer-display">30:00</span>
+        </div>
+        <button type="button" onclick="openConfirmModal('switch')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition">
+          Ganti Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6">
+
+    <!-- ==================== 1. HALAMAN LOBBY / BERANDA ==================== -->
+    <section id="view-lobby" class="animate-fade">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Hero Banner Ringkas -->
+        <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-indigo-900 px-5 sm:px-8 py-6 sm:py-8 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-100 text-xs font-medium mb-3 border border-white/15">
+            <span>Paket Simulasi & Pemantapan Literasi Membaca</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-3xl font-extrabold tracking-tight mb-2">
+            Latihan Soal Tes Kemampuan Akademik (TKA) SMP
+          </h2>
+          <p class="text-slate-200 text-xs sm:text-sm max-w-2xl leading-relaxed">
+            Dilengkapi stimulus kontekstual (teks informatif, infografik, tabel statistik, sastra, dan kampanye visual) serta 4 ragam bentuk soal standar asesmen nasional terkini.
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-6">
+          <!-- Input Nama Peserta -->
+          <div class="max-w-md">
+            <label for="student-name" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+              Nama Peserta Didik <span class="text-slate-400 font-normal">(Opsional)</span>
+            </label>
+            <div class="relative">
+              <input type="text" id="student-name" placeholder="Contoh: Arjuna Pratama (Kelas IX-A)"
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition" />
+            </div>
+          </div>
+
+          <!-- Pilihan 2 Mode Utama -->
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-700 mb-3">Pilih Mode Pengerjaan:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Card Mode Latihan -->
+              <div class="group relative rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 hover:border-emerald-400 p-5 transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold tracking-wide">MODE 1</span>
+                    <span class="text-xs font-medium text-emerald-700">Tanpa Batas Waktu</span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 mb-1.5">Mode Latihan (Belajar & Pembahasan)</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    Cocok untuk belajar mandiri. Kamu bisa langsung mengecek jawaban tiap nomor, melihat <strong>kisi-kisi kompetensi</strong>, serta membaca <strong>pembahasan lengkap</strong> benar/salah.
+                  </p>
+                </div>
+                <button type="button" onclick="startSession('practice')"
+                  class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                  <span>Mulai Mode Latihan</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+              </div>
+
+              <!-- Card Mode Ujian -->
+              <div class="group relative rounded-2xl border-2 border-brand-200 bg-brand-50/40 hover:bg-brand-50 hover:border-brand-400 p-5 transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-bold tracking-wide">MODE 2</span>
+                    <span class="text-xs font-medium text-brand-700">Waktu: 30 Menit</span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 mb-1.5">Mode Ujian (Simulasi TKA)</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    Uji kesiapanmu dalam kondisi ujian sesungguhnya. Pembahasan disembunyikan selama ujian. Di akhir sesi akan tampil <strong>Rapor Skor Akhir</strong> dan analisis kompetensi.
+                  </p>
+                </div>
+                <button type="button" onclick="startSession('exam')"
+                  class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                  <span>Mulai Mode Ujian</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Struktur Paket Soal -->
+          <div class="pt-4 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="font-display font-extrabold text-lg text-slate-800">15</div>
+              <div class="text-[11px] text-slate-500 font-medium">Total Butir Soal</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="font-display font-extrabold text-lg text-slate-800">5</div>
+              <div class="text-[11px] text-slate-500 font-medium">Ragam Stimulus</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="font-display font-extrabold text-lg text-slate-800">4</div>
+              <div class="text-[11px] text-slate-500 font-medium">Bentuk Jawaban</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <div class="font-display font-extrabold text-lg text-slate-800">3</div>
+              <div class="text-[11px] text-slate-500 font-medium">Level Kompetensi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HALAMAN PENGERJAAN SOAL ==================== -->
+    <section id="view-quiz" class="hidden animate-fade space-y-4">
+
+      <!-- Panel Navigasi Nomor Soal (1 - 15) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Navigasi Nomor Soal</span>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-slate-200 inline-block"></i> Belum</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-brand-600 inline-block"></i> Dijawab</span>
+            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-amber-400 inline-block"></i> Ragu</span>
+            <span id="legend-practice" class="hidden items-center gap-2">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-emerald-500 inline-block"></i> Benar</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-xs bg-rose-500 inline-block"></i> Salah</span>
+            </span>
+          </div>
+        </div>
+        <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-15 gap-1.5">
+          <!-- Tombol 1-15 dirender via JS -->
+        </div>
+      </div>
+
+      <!-- Kontainer Utama Soal Aktif -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <!-- Header Nomor & Tipe Soal -->
+        <div class="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs sm:text-sm">
+              Soal No. 1 / 15
+            </span>
+            <span id="q-type-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold">
+              Pilihan Ganda Kompleks
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-medium transition">
+              <input type="checkbox" id="flag-checkbox" onchange="toggleFlag()" class="rounded text-amber-600 focus:ring-amber-500" />
+              <span>Ragu-ragu</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- KISI-KISI KOMPETENSI (Tampil di Mode Latihan seperti contoh lampiran) -->
+        <div id="kisi-kisi-box" class="hidden mx-4 sm:mx-6 mt-4 rounded-xl overflow-hidden border border-emerald-200 text-xs sm:text-[13px]">
+          <div id="kk-category" class="bg-amber-200/90 text-slate-900 font-bold px-3.5 py-1.5 border-b border-amber-300">
+            A. Pemahaman Tekstual
+          </div>
+          <div class="bg-emerald-50/90 px-3.5 py-2.5 space-y-1 text-slate-800">
+            <div class="grid grid-cols-1 sm:grid-cols-[135px_1fr] gap-0.5">
+              <span class="font-semibold text-slate-700">Kompetensi</span>
+              <span id="kk-competency">: Pemahaman Tekstual</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[135px_1fr] gap-0.5">
+              <span class="font-semibold text-slate-700">Subkompetensi</span>
+              <span id="kk-subcompetency">: Mengidentifikasi penggunaan istilah dalam berbagai bidang.</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[135px_1fr] gap-0.5">
+              <span class="font-semibold text-slate-700">Indikator</span>
+              <span id="kk-indicator">: Mengidentifikasi makna penggunaan istilah bidang tertentu dalam teks.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AREA STIMULUS (Teks / SVG / Infografik / Tabel / Sastra / Poster) -->
+        <div class="p-4 sm:p-6 border-b border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Stimulus Bacaan / Data</span>
+            <span id="stimulus-tag" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">Stimulus 1 dari 5</span>
+          </div>
+          <div id="stimulus-container" class="stimulus-box rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 text-sm text-slate-800 leading-relaxed">
+            <!-- Konten Stimulus Dirender Dinamis -->
+          </div>
+        </div>
+
+        <!-- AREA PERTANYAAN & OPSI JAWABAN -->
+        <div class="p-4 sm:p-6 space-y-4">
+          <div>
+            <div id="question-stem" class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+              <!-- Pertanyaan Dirender Dinamis -->
+            </div>
+            <p id="question-instruction" class="text-xs sm:text-sm font-medium text-brand-600 mt-1">
+              <!-- Instruksi khusus tipe soal -->
+            </p>
+          </div>
+
+          <!-- Wadah Input Jawaban Dinamis (PG / PGK / Benar-Salah / Isian Singkat) -->
+          <div id="answer-area" class="space-y-2.5">
+            <!-- Opsi Dirender Dinamis -->
+          </div>
+
+          <!-- Tombol Cek Jawaban (Khusus Mode Latihan) -->
+          <div id="practice-action-bar" class="hidden pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" id="btn-check-answer" onclick="checkPracticeAnswer()"
+              class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Cek Jawaban & Pembahasan</span>
+            </button>
+            <span id="practice-hint-msg" class="text-xs text-slate-500">Isi atau pilih jawabanmu terlebih dahulu, lalu klik tombol cek.</span>
+          </div>
+
+          <!-- KOTAK PEMBAHASAN INSTAN (Mode Latihan setelah dicek) -->
+          <div id="explanation-box" class="hidden rounded-2xl border p-4 sm:p-5 space-y-2.5 animate-fade">
+            <div class="flex items-center justify-between gap-2">
+              <div id="explanation-status" class="font-display font-bold text-sm sm:text-base flex items-center gap-2">
+                <!-- Status Benar / Salah -->
+              </div>
+              <span id="explanation-score-chip" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 bg-white/80 rounded-xl p-3.5 border border-slate-200/80 space-y-1.5">
+              <p class="font-semibold text-slate-900">Kunci Jawaban Tepat:</p>
+              <div id="explanation-key" class="font-medium text-emerald-800"></div>
+              <hr class="border-slate-200 my-2" />
+              <p class="font-semibold text-slate-900">Pembahasan Lengkap:</p>
+              <p id="explanation-text" class="leading-relaxed text-slate-700"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER NAVIGASI SEBELUMNYA / SELANJUTNYA / SELESAI -->
+        <div class="px-4 sm:px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="btn-prev" onclick="navigateQuestion(-1)"
+            class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openConfirmModal('reset')"
+              class="px-3 py-2.5 rounded-xl text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition">
+              Reset Jawaban
+            </button>
+
+            <button type="button" id="btn-next" onclick="navigateQuestion(1)"
+              class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm shadow-xs transition flex items-center gap-1.5">
+              <span>Selanjutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" id="btn-finish" onclick="openConfirmModal('finish')"
+              class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+              <span>Selesai & Lihat Skor</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HALAMAN RAPOR SKOR AKHIR ==================== -->
+    <section id="view-report" class="hidden animate-fade space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Header Rapor -->
+        <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-indigo-900 px-5 sm:px-8 py-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-semibold mb-2">Laporan Hasil Pencapaian TKA</span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold" id="report-student-name">Peserta: Siswa SMP</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5" id="report-mode-info">Mata Pelajaran: Bahasa Indonesia (Tahap 1)</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl px-5 py-3 text-center sm:text-right">
+            <div class="text-[11px] uppercase tracking-wider text-brand-200 font-semibold">Skor Akhir</div>
+            <div class="font-display text-3xl sm:text-4xl font-extrabold text-white" id="report-total-score">0</div>
+            <div class="text-xs font-bold text-amber-300" id="report-predicate">Predikat: -</div>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-6">
+          <!-- Ringkasan Statistik Benar/Sebagian/Salah -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+              <div class="text-xs font-semibold text-emerald-700">Benar Sempurna</div>
+              <div class="font-display text-2xl font-extrabold text-emerald-800 mt-1" id="stat-correct">0</div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center">
+              <div class="text-xs font-semibold text-amber-700">Benar Sebagian</div>
+              <div class="font-display text-2xl font-extrabold text-amber-800 mt-1" id="stat-partial">0</div>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-center">
+              <div class="text-xs font-semibold text-rose-700">Kurang Tepat / Kosong</div>
+              <div class="font-display text-2xl font-extrabold text-rose-800 mt-1" id="stat-wrong">0</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+              <div class="text-xs font-semibold text-slate-600">Waktu Pengerjaan</div>
+              <div class="font-display text-xl font-extrabold text-slate-800 mt-1" id="stat-time">-</div>
+            </div>
+          </div>
+
+          <!-- Analisis Penguasaan Per Kompetensi -->
+          <div>
+            <h3 class="font-display font-bold text-base text-slate-900 mb-3">Analisis Penguasaan per Kompetensi TKA</h3>
+            <div id="competency-breakdown" class="space-y-3">
+              <!-- Bar progress kompetensi dirender via JS -->
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Rapor -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="restartCurrentMode()"
+                class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition">
+                Ulangi Simulasi Ini
+              </button>
+              <button type="button" onclick="goHome()"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition">
+                Kembali ke Beranda
+              </button>
+            </div>
+            <button type="button" onclick="toggleReviewList()" id="btn-toggle-review"
+              class="px-4 py-2.5 rounded-xl border border-brand-300 bg-brand-50 hover:bg-brand-100 text-brand-800 font-semibold text-xs sm:text-sm transition">
+              Sembunyikan Pembahasan Lengkap
+            </button>
+          </div>
+
+          <!-- Daftar Review Lengkap 15 Soal -->
+          <div id="report-review-container" class="space-y-4 pt-2">
+            <h3 class="font-display font-bold text-base text-slate-900">Review & Pembahasan Setiap Butir Soal</h3>
+            <div id="report-review-list" class="space-y-4">
+              <!-- Kartu review soal 1-15 dirender via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER RINGKAS -->
+  <footer class="border-t border-slate-200 bg-white py-3 px-4 text-center text-xs text-slate-500">
+    Latihan Soal Persiapan TKA SMP Bahasa Indonesia • Dikembangkan untuk <a href="https://www.pakwaronline.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-600 hover:underline">www.pakwaronline.com</a>
+  </footer>
+
+  <!-- MODAL KONFIRMASI KUSTOM (PENGGANTI ALERT/CONFIRM) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-slate-200 animate-fade">
+      <h3 id="modal-title" class="font-display font-bold text-lg text-slate-900 mb-2">Konfirmasi</h3>
+      <p id="modal-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">Apakah Anda yakin?</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-xs sm:text-sm transition">
+          Batal
+        </button>
+        <button type="button" id="modal-confirm-btn"
+          class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI RINGAN -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 animate-fade">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA STIMULUS (5 STIMULUS BERVARIASI: SVG, INFOGRAFIK, TABEL, SASTRA, POSTER)
+    // =========================================================================
+    const STIMULI = {
+      1: {
+        label: "Stimulus 1 • Teks Informatif & Teknologi Robotika",
+        html: `
+          <div class="space-y-3.5">
+            <!-- Ilustrasi SVG Robot Pengantar Makanan (Mengadaptasi Lampiran) -->
+            <div class="flex flex-col items-center bg-white rounded-xl border border-slate-200 p-4">
+              <svg viewBox="0 0 360 190" class="w-full max-w-xs h-auto" role="img" aria-label="Ilustrasi Robot Pengantar Makanan RUN dengan Sensor LiDAR">
+                <defs>
+                  <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f8fafc"/>
+                    <stop offset="100%" stop-color="#cbd5e1"/>
+                  </linearGradient>
+                  <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                  </linearGradient>
+                </defs>
+                <!-- Latar ruangan modern -->
+                <rect x="10" y="10" width="340" height="170" rx="12" fill="#f1f5f9"/>
+                <rect x="245" y="30" width="85" height="130" rx="6" fill="#e2e8f0" stroke="#cbd5e1"/>
+                <text x="262" y="55" font-size="10" font-family="monospace" fill="#64748b" font-weight="bold">01  02</text>
+                <text x="262" y="75" font-size="10" font-family="monospace" fill="#64748b" font-weight="bold">03  04</text>
+                <!-- Lantai -->
+                <line x1="20" y1="162" x2="340" y2="162" stroke="#94a3b8" stroke-width="2"/>
+                <!-- Gelombang Sensor LiDAR -->
+                <path d="M115 135 Q85 135 70 120" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+                <path d="M115 142 Q75 145 55 135" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <circle cx="118" cy="138" r="5" fill="#2563eb"/>
+                <text x="24" y="114" font-size="9" font-family="sans-serif" fill="#1d4ed8" font-weight="bold">Sensor LiDAR</text>
+                <!-- Badan Robot RUN -->
+                <rect x="125" y="28" width="96" height="130" rx="22" fill="url(#bodyGrad)" stroke="#64748b" stroke-width="2"/>
+                <!-- Layar Atas Robot -->
+                <rect x="142" y="40" width="62" height="34" rx="8" fill="url(#screenGrad)"/>
+                <!-- Mata Digital -->
+                <circle cx="161" cy="57" r="4" fill="#38bdf8"/>
+                <circle cx="185" cy="57" r="4" fill="#38bdf8"/>
+                <path d="M168 64 Q173 68 178 64" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Kompartemen Makanan Tertutup -->
+                <rect x="137" y="82" width="72" height="58" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="137" y1="111" x2="209" y2="111" stroke="#cbd5e1" stroke-width="1.5"/>
+                <text x="150" y="100" font-size="8" font-family="sans-serif" fill="#475569" font-weight="bold">RAK A • AMAN</text>
+                <text x="150" y="129" font-size="8" font-family="sans-serif" fill="#475569" font-weight="bold">RAK B • STERIL</text>
+                <!-- Roda -->
+                <rect x="140" y="156" width="22" height="8" rx="4" fill="#1e293b"/>
+                <rect x="184" y="156" width="22" height="8" rx="4" fill="#1e293b"/>
+              </svg>
+              <span class="text-xs italic text-slate-500 mt-1.5">Gambar 1: Ilustrasi Robot Pengantar Makanan RUN dengan Kompartemen Tertutup</span>
+            </div>
+
+            <p>
+              Robot pengantar makanan kini menjadi pemandangan menarik di berbagai restoran dan hotel di dunia. Di restoran Dona Alicia, Kuba, robot pelayan mulai digunakan sejak awal 2025 dan berhasil menarik perhatian banyak pengunjung. Di Tiongkok, hotel-hotel di Beijing juga memanfaatkan robot bernama <strong>RUN</strong> saat Olimpiade Musim Dingin 2022 untuk mengantar makanan tanpa kontak langsung. Sementara itu, di Amerika Serikat, robot menjadi solusi andalan saat musim dingin karena bisa bekerja meskipun jalanan bersalju. Kota Dubai pun tak ketinggalan, dengan menghadirkan robot pengantar di kawasan <em>Sustainable City</em> sejak 2024.
+            </p>
+            <p>
+              Penggunaan robot ini dinilai lebih efisien, higienis, dan praktis. Selain menghemat waktu, robot juga membantu mengurangi interaksi langsung antara petugas dan pelanggan, yang sangat penting dalam menjaga standar sanitasi. Robot-robot ini bekerja dengan sistem <strong>navigasi otonom</strong>, yaitu kemampuan gerak mandiri tanpa dikendalikan manusia. Mereka dilengkapi <strong>sensor LiDAR</strong>, yaitu sistem pemindaian laser atau pendeteksi rintangan sekitar. Seluruh pergerakan robot diawasi oleh <em>Fleet Management System</em>, yaitu sistem pemantau dari jarak jauh. Makanan yang dibawa robot disimpan dalam <strong>kompartemen</strong> aman sehingga tetap bersih dan terjaga sampai pelanggan membukanya.
+            </p>
+            <p>
+              Gagasan tentang robot sudah muncul sejak abad ke-20. Salah satu tokoh penting dalam pengembangan robot modern adalah Joseph Engelberger, insinyur asal Amerika yang menciptakan robot industri pertama, <em>Unimate</em>, pada tahun 1961. Proses pembuatan robot umumnya dimulai dari tahap perancangan desain, lalu dilanjutkan dengan perakitan komponen mekanik dan elektronik. Setelah itu, dipasang sistem sensor dan pemrograman agar robot dapat berpikir dan bergerak. Terakhir, robot diuji coba untuk memastikan semua fungsinya berjalan dengan baik dan aman digunakan.
+            </p>
+            <div class="bg-white rounded-lg border border-slate-200 p-3 text-xs text-slate-700">
+              <strong class="text-slate-900">Glosarium:</strong><br/>
+              • <strong>Kompartemen</strong>: wadah atau bagian terpisah untuk menyimpan benda secara tertutup.<br/>
+              • <strong>Sanitasi</strong>: usaha untuk membina dan menciptakan suatu keadaan yang baik di bidang kesehatan dan kebersihan.
+            </div>
+          </div>
+        `
+      },
+      2: {
+        label: "Stimulus 2 • Infografik Pengelolaan Sampah Plastik Indonesia",
+        html: `
+          <div class="space-y-3">
+            <!-- Infografik Visual HTML/CSS -->
+            <div class="bg-white rounded-xl border border-teal-200 overflow-hidden shadow-2xs">
+              <div class="bg-gradient-to-r from-teal-700 to-emerald-700 px-4 py-3 text-white flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded font-semibold">Infografik Lingkungan</span>
+                  <h4 class="font-display font-bold text-sm sm:text-base mt-0.5">Darurat Sampah Plastik & Ekonomi Sirkular Nasional</h4>
+                </div>
+                <span class="text-[11px] text-teal-100">Sumber: Adaptasi Data KLHK & SIPSN</span>
+              </div>
+
+              <div class="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="rounded-xl bg-teal-50 border border-teal-200 p-3.5 text-center">
+                  <div class="text-xs font-semibold text-teal-800">Timbulan Sampah Plastik</div>
+                  <div class="font-display text-2xl font-extrabold text-teal-900 my-1">12,6 Juta</div>
+                  <div class="text-[11px] text-teal-700">Ton per tahun (sekitar 18,5% dari total sampah nasional)</div>
+                </div>
+                <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-center">
+                  <div class="text-xs font-semibold text-amber-800">Tingkat Daur Ulang</div>
+                  <div class="font-display text-2xl font-extrabold text-amber-900 my-1">14,2%</div>
+                  <div class="text-[11px] text-amber-700">Baru sekitar 1,79 juta ton yang berhasil didaur ulang industri</div>
+                </div>
+                <div class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-center">
+                  <div class="text-xs font-semibold text-rose-800">Tidak Terkelola Optimal</div>
+                  <div class="font-display text-2xl font-extrabold text-rose-900 my-1">46,8%</div>
+                  <div class="text-[11px] text-rose-700">Berpotensi mencemari sungai, tanah, dan ekosistem laut</div>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4">
+                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1.5">
+                  <div class="font-bold text-slate-800">3 Pilar Solusi Ekonomi Sirkular Sekolah & Rumah Tangga:</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                      <span class="font-bold text-emerald-700">1. Pemilahan dari Sumber</span>
+                      <p class="text-slate-600 mt-0.5">Memisahkan botol PET, gelas PP, dan plastik multilayer sejak dari tempat sampah kelas.</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                      <span class="font-bold text-brand-700">2. Bank Sampah Digital</span>
+                      <p class="text-slate-600 mt-0.5">Menabung sampah terpilah untuk ditukar saldo tabungan atau perlengkapan sekolah.</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                      <span class="font-bold text-indigo-700">3. Guna Ulang (Refill)</span>
+                      <p class="text-slate-600 mt-0.5">Membawa botol minum (tumbler) dan wadah bekal sendiri guna menekan plastik sekali pakai.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      3: {
+        label: "Stimulus 3 • Tabel Statistik Kunjungan Wisata Edukasi Museum",
+        html: `
+          <div class="space-y-3">
+            <p class="text-xs sm:text-sm text-slate-700">
+              Cermati tabel data kunjungan pelajar pada empat museum edukasi di Pulau Jawa berikut untuk menjawab soal nomor 7 sampai 9!
+            </p>
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+              <div class="px-4 py-2.5 bg-slate-800 text-white text-xs sm:text-sm font-bold flex flex-wrap justify-between items-center gap-1">
+                <span>Tabel Jumlah Kunjungan Rombongan Pelajar SMP (2023–2025)</span>
+                <span class="text-[11px] font-normal text-slate-300">(dalam satuan orang)</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+                      <th class="py-2.5 px-3 font-bold">Nama Museum & Kota</th>
+                      <th class="py-2.5 px-3 font-bold text-right">2023</th>
+                      <th class="py-2.5 px-3 font-bold text-right">2024</th>
+                      <th class="py-2.5 px-3 font-bold text-right">2025</th>
+                      <th class="py-2.5 px-3 font-bold text-right">Total 3 Tahun</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200">
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-medium text-slate-900">Museum Geologi (Bandung)</td>
+                      <td class="py-2.5 px-3 text-right font-mono">42.500</td>
+                      <td class="py-2.5 px-3 text-right font-mono">48.000</td>
+                      <td class="py-2.5 px-3 text-right font-mono">54.500</td>
+                      <td class="py-2.5 px-3 text-right font-mono font-bold text-brand-700">145.000</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-medium text-slate-900">Museum Sangiran (Sragen)</td>
+                      <td class="py-2.5 px-3 text-right font-mono">31.200</td>
+                      <td class="py-2.5 px-3 text-right font-mono">29.800</td>
+                      <td class="py-2.5 px-3 text-right font-mono">36.000</td>
+                      <td class="py-2.5 px-3 text-right font-mono font-bold text-brand-700">97.000</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-medium text-slate-900">Museum Nasional (Jakarta)</td>
+                      <td class="py-2.5 px-3 text-right font-mono">28.000</td>
+                      <td class="py-2.5 px-3 text-right font-mono">19.500*</td>
+                      <td class="py-2.5 px-3 text-right font-mono">51.500</td>
+                      <td class="py-2.5 px-3 text-right font-mono font-bold text-brand-700">99.000</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 px-3 font-medium text-slate-900">Museum Benteng Vredeburg (Yogyakarta)</td>
+                      <td class="py-2.5 px-3 text-right font-mono">38.300</td>
+                      <td class="py-2.5 px-3 text-right font-mono">44.700</td>
+                      <td class="py-2.5 px-3 text-right font-mono">49.000</td>
+                      <td class="py-2.5 px-3 text-right font-mono font-bold text-brand-700">132.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
+                *Catatan: Pada tahun 2024, Museum Nasional menjalani penutupan sebagian ruang pamer untuk proses revitalisasi dan tata pamer imersif sebelum dibuka kembali secara penuh pada akhir 2024.
+              </div>
+            </div>
+          </div>
+        `
+      },
+      4: {
+        label: "Stimulus 4 • Teks Sastra (Kutipan Cerpen Kontekstual)",
+        html: `
+          <div class="bg-white rounded-xl border border-amber-200/80 p-4 sm:p-5 space-y-3 font-serif text-slate-800">
+            <div class="border-b border-amber-200 pb-2">
+              <h4 class="font-display font-bold text-base sm:text-lg text-slate-900">Lentera di Dermaga Kecil</h4>
+              <p class="font-sans text-xs text-slate-500">Karya: Raka Wiratama</p>
+            </div>
+            <p class="indent-6 leading-relaxed">
+              Senja selalu datang lebih cepat di Kampung Tanjung, menumpahkan warna jingga ke permukaan laut yang mulai surut. Di ujung dermaga kayu yang papan-papannya mulai berderit, Laras duduk bersila sambil memeluk tas kanvas lusuh berisi buku-buku bacaan. Setiap sore selepas membantu ibunya menjemur ikan asin, gadis kelas delapan itu menyalakan sebuah lentera surya kecil di tiang dermaga.
+            </p>
+            <p class="indent-6 leading-relaxed">
+              "Buat apa kamu menyalakan lampu itu sore-sore begini, Ras? Perahu ayahmu kan baru pulang menjelang tengah malam," celetuk Bagas, sepupunya yang baru saja menambatkan sampan.
+            </p>
+            <p class="indent-6 leading-relaxed">
+              Laras tersenyum tipis, matanya menatap tiga bocah SD yang berlarian menghampiri dermaga sambil membawa buku tulis. "Lentera ini bukan cuma penanda arah pulang bagi perahu ayah, Gas. Di rumah mereka listrik sering padam bergilir. Cahaya kecil ini cukup untuk menemani mereka mengeja kalimat sebelum malam pekat turun." Bagas terdiam. Angin laut berembus pelan, seolah ikut mengamini ketulusan yang menyala lebih terang daripada lentera di tangan Laras.
+            </p>
+          </div>
+        `
+      },
+      5: {
+        label: "Stimulus 5 • Poster Kampanye & Kutipan Artikel Kesehatan Remaja",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <!-- Poster SVG/HTML Kiri -->
+            <div class="md:col-span-5 bg-gradient-to-b from-indigo-900 to-slate-900 text-white rounded-xl p-4 flex flex-col justify-between border border-indigo-700">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider">Gerakan Remaja Bugar</span>
+                <h4 class="font-display font-extrabold text-base sm:text-lg mt-2 leading-snug text-amber-300">
+                  JEDA LAYAR 60 MENIT SEBELUM TIDUR!
+                </h4>
+                <p class="text-xs text-indigo-100 mt-1.5 leading-relaxed">
+                  Paparan sinar biru (<em>blue light</em>) gawai di malam hari menghambat hormon <strong>melatonin</strong> hingga 23%.
+                </p>
+              </div>
+              <div class="my-3 bg-white/10 rounded-lg p-3 space-y-2 text-xs">
+                <div class="flex items-center justify-between border-b border-white/15 pb-1.5">
+                  <span class="text-indigo-200">Kebutuhan Tidur SMP:</span>
+                  <span class="font-bold text-emerald-300">8 – 10 Jam / Malam</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-indigo-200">Waktu Matikan Gawai:</span>
+                  <span class="font-bold text-amber-300">Pukul 21.00 WIB</span>
+                </div>
+              </div>
+              <div class="text-[11px] text-indigo-300 italic">
+                "Otak yang cukup istirahat mampu menyerap pelajaran 2x lebih fokus keesokan harinya."
+              </div>
+            </div>
+
+            <!-- Kutipan Artikel Eksposisi Kanan -->
+            <div class="md:col-span-7 bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-2.5">
+              <div class="space-y-2">
+                <span class="text-[11px] font-bold text-brand-600 uppercase tracking-wider">Kutipan Artikel Kesehatan Remaja</span>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Kebiasaan menggulir media sosial (<em>scrolling</em>) atau bermain gim daring hingga larut malam menjadi penyebab utama pelajar SMP mengalami <strong>utang tidur</strong> (<em>sleep debt</em>). Ketika remaja tidur kurang dari 7 jam per malam, daya konsentrasi menurun, emosi menjadi lebih labil, dan kemampuan mengingat materi pelajaran ikut terganggu.
+                </p>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  Para dokter spesialis kesehatan anak menyarankan penerapan aturan <strong>higiene tidur</strong>, antara lain menetapkan jadwal tidur yang konsisten setiap hari, meredupkan lampu kamar, serta mengganti aktivitas menatap layar ponsel dengan membaca buku cetak atau menyiapkan perlengkapan sekolah sebelum tidur.
+                </p>
+              </div>
+              <div class="text-[11px] text-slate-400 border-t border-slate-100 pt-2">
+                Disarikan dari Buletin Kesehatan Remaja Kementerian Kesehatan RI.
+              </div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    // =========================================================================
+    // 2. BANK SOAL (15 SOAL LENGKAP DENGAN KISI-KISI & PEMBAHASAN)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- STIMULUS 1 (SOAL 1-3) ---
+      {
+        id: 1,
+        stimulusId: 1,
+        type: "pgk", // Pilihan Ganda Kompleks
+        category: "A. Pemahaman Tekstual",
+        competency: "Pemahaman Tekstual",
+        subcompetency: "Mengidentifikasi penggunaan istilah dalam berbagai bidang.",
+        indicator: "Mengidentifikasi makna penggunaan istilah bidang teknologi robotika dalam teks.",
+        stem: "Berdasarkan teks tersebut, apa yang dimaksud dengan istilah <strong>sensor LiDAR</strong> pada teknologi robot pengantar makanan?",
+        instruction: "Klik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+        options: [
+          "Sistem pemindaian laser.",
+          "Pemantau dari jarak jauh.",
+          "Pendeteksi rintangan sekitar.",
+          "Kemampuan gerak mandiri."
+        ],
+        correctAnswer: [0, 2],
+        explanation: "Pada paragraf kedua dijelaskan secara eksplisit: 'Mereka dilengkapi sensor LiDAR, yaitu sistem pemindaian laser atau pendeteksi rintangan sekitar.' Adapun 'pemantau dari jarak jauh' adalah makna dari Fleet Management System, sedangkan 'kemampuan gerak mandiri' adalah navigasi otonom."
+      },
+      {
+        id: 2,
+        stimulusId: 1,
+        type: "pg", // Pilihan Ganda Biasa
+        category: "A. Pemahaman Tekstual",
+        competency: "Pemahaman Tekstual",
+        subcompetency: "Menemukan informasi tersurat dalam teks informatif.",
+        indicator: "Menentukan urutan tahapan pembuatan robot sesuai isi bacaan.",
+        stem: "Manakah urutan tahapan proses pembuatan robot yang paling tepat berdasarkan paragraf ketiga?",
+        instruction: "Pilih satu jawaban yang paling tepat.",
+        options: [
+          "Perakitan komponen → perancangan desain → pemasangan sensor → uji coba fungsi.",
+          "Perancangan desain → perakitan komponen mekanik & elektronik → pemasangan sensor & pemrograman → uji coba.",
+          "Pemasangan pemrograman → perancangan desain → uji coba keamanan → perakitan elektronik.",
+          "Perancangan desain → uji coba laboratorium → perakitan komponen → pemasangan sensor."
+        ],
+        correctAnswer: 1,
+        explanation: "Paragraf ketiga menyebutkan urutan secara kronologis: (1) tahap perancangan desain, (2) perakitan komponen mekanik dan elektronik, (3) pemasangan sistem sensor dan pemrograman, dan (4) tahap uji coba."
+      },
+      {
+        id: 3,
+        stimulusId: 1,
+        type: "tf", // Benar / Salah (3 Pernyataan)
+        category: "B. Pemahaman Inferensial",
+        competency: "Pemahaman Inferensial",
+        subcompetency: "Menyimpulkan kesesuaian informasi berdasarkan isi teks.",
+        indicator: "Menilai kebenaran pernyataan terkait pemanfaatan robot pengantar makanan di berbagai negara.",
+        stem: "Tentukan apakah pernyataan-pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong> berdasarkan isi teks tentang robot pengantar makanan!",
+        instruction: "Pilih Benar atau Salah pada setiap pernyataan di bawah ini.",
+        statements: [
+          "Robot bernama RUN digunakan di hotel-hotel Beijing pada Olimpiade Musim Dingin 2022 untuk meminimalkan kontak langsung.",
+          "Robot pengantar makanan di Amerika Serikat tidak dapat beroperasi apabila jalanan tertutup salju saat musim dingin.",
+          "Penggunaan kompartemen tertutup pada robot bertujuan menjaga kebersihan makanan hingga diterima pelanggan."
+        ],
+        correctAnswer: [true, false, true],
+        explanation: "Pernyataan 1 Benar (sesuai kalimat ketiga paragraf 1). Pernyataan 2 Salah karena teks menyatakan robot di AS justru menjadi solusi andalan saat musim dingin karena 'bisa bekerja meskipun jalanan bersalju'. Pernyataan 3 Benar (sesuai kalimat terakhir paragraf 2)."
+      },
+
+      // --- STIMULUS 2 (SOAL 4-6) ---
+      {
+        id: 4,
+        stimulusId: 2,
+        type: "short", // Isian Singkat
+        category: "A. Pemahaman Tekstual",
+        competency: "Pemahaman Tekstual",
+        subcompetency: "Menemukan data kuantitatif spesifik dari infografik.",
+        indicator: "Menuliskan angka persentase tingkat daur ulang sampah plastik berdasarkan infografik.",
+        stem: "Berdasarkan infografik <em>Darurat Sampah Plastik & Ekonomi Sirkular Nasional</em>, berapa persen tingkat daur ulang sampah plastik yang berhasil dilakukan industri saat ini?",
+        instruction: "Ketik jawaban singkat berupa angka persentase (contoh: 10,5%).",
+        acceptedAnswers: ["14,2%", "14.2%", "14,2", "14.2", "14,2 persen", "14.2 persen"],
+        displayKey: "14,2%",
+        explanation: "Pada kartu kedua infografik tertulis jelas bahwa Tingkat Daur Ulang sampah plastik nasional baru mencapai 14,2% (atau sekitar 1,79 juta ton per tahun)."
+      },
+      {
+        id: 5,
+        stimulusId: 2,
+        type: "pg", // Pilihan Ganda Biasa
+        category: "B. Pemahaman Inferensial",
+        competency: "Pemahaman Inferensial",
+        subcompetency: "Menyimpulkan hubungan antarinformasi dalam infografik.",
+        indicator: "Menyimpulkan dampak utama apabila sampah plastik tidak terkelola secara optimal.",
+        stem: "Simpulan yang paling tepat mengenai kondisi pengelolaan sampah plastik berdasarkan data pada infografik adalah ...",
+        instruction: "Pilih satu jawaban yang paling tepat.",
+        options: [
+          "Sebagian besar timbulan sampah plastik nasional sudah berhasil diserap oleh industri daur ulang.",
+          "Hampir separuh sampah plastik nasional belum terkelola optimal sehingga berisiko tinggi mencemari ekosistem perairan dan tanah.",
+          "Penggunaan botol minum pribadi terbukti tidak berpengaruh terhadap pengurangan sampah plastik sekolah.",
+          "Bank sampah digital hanya menerima jenis sampah plastik multilayer dari rumah tangga."
+        ],
+        correctAnswer: 1,
+        explanation: "Angka 46,8% (hampir separuh dari total timbulan) masuk kategori 'Tidak Terkelola Optimal' dan berdampak mencemari sungai, tanah, serta ekosistem laut."
+      },
+      {
+        id: 6,
+        stimulusId: 2,
+        type: "pgk", // Pilihan Ganda Kompleks
+        category: "C. Evaluasi & Apresiasi",
+        competency: "Evaluasi & Apresiasi",
+        subcompetency: "Merefleksikan penerapan gagasan teks dalam kehidupan sehari-hari.",
+        indicator: "Menentukan tindakan nyata pelajar yang selaras dengan 3 Pilar Solusi Ekonomi Sirkular.",
+        stem: "Jika OSIS SMP Nusantara ingin menerapkan <em>3 Pilar Solusi Ekonomi Sirkular</em> di lingkungan sekolah sesuai infografik, program kerja manakah yang paling relevan untuk dijalankan?",
+        instruction: "Klik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+        options: [
+          "Menyediakan tiga jenis tempat sampah terpilah khusus botol PET, gelas PP, dan kemasan multilayer di setiap koridor kelas.",
+          "Mewajibkan seluruh warga sekolah membawa tumbler dan kotak bekal sendiri saat membeli jajanan di kantin.",
+          "Membakar seluruh sampah plastik kemasan jajanan di halaman belakang sekolah setiap Jumat pagi.",
+          "Membentuk unit Bank Sampah Siswa yang mencatat setoran sampah terpilah menjadi saldo tabungan alat tulis."
+        ],
+        correctAnswer: [0, 1, 3],
+        explanation: "Opsi 1 sesuai pilar Pemilahan dari Sumber, opsi 2 sesuai pilar Guna Ulang (Refill), dan opsi 4 sesuai pilar Bank Sampah Digital. Membakar sampah plastik (opsi 3) justru mencemari udara dan bertentangan dengan prinsip ekonomi sirkular."
+      },
+
+      // --- STIMULUS 3 (SOAL 7-9) ---
+      {
+        id: 7,
+        stimulusId: 3,
+        type: "tf", // Benar / Salah
+        category: "A. Pemahaman Tekstual",
+        competency: "Pemahaman Tekstual",
+        subcompetency: "Membaca dan membandingkan data dalam bentuk tabel.",
+        indicator: "Menentukan ketepatan pernyataan berdasarkan perbandingan angka pada tabel kunjungan museum.",
+        stem: "Cermati data pada tabel kunjungan rombongan pelajar SMP! Tentukan apakah pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+        instruction: "Pilih Benar atau Salah untuk masing-masing pernyataan.",
+        statements: [
+          "Museum Geologi (Bandung) selalu mengalami kenaikan jumlah kunjungan pelajar setiap tahun dari 2023 hingga 2025.",
+          "Total kunjungan pelajar selama tiga tahun ke Museum Sangiran lebih tinggi dibandingkan Museum Nasional.",
+          "Museum Benteng Vredeburg menempati urutan kedua dengan total kunjungan pelajar terbanyak selama periode 2023–2025."
+        ],
+        correctAnswer: [true, false, true],
+        explanation: "1) Benar: Museum Geologi naik berturut-turut (42.500 → 48.000 → 54.500). 2) Salah: Total Museum Sangiran adalah 97.000, sedangkan Museum Nasional 99.000. 3) Benar: Urutan total kunjungan adalah Museum Geologi (145.000), Vredeburg (132.000), Nasional (99.000), Sangiran (97.000)."
+      },
+      {
+        id: 8,
+        stimulusId: 3,
+        type: "pg", // Pilihan Ganda Biasa
+        category: "B. Pemahaman Inferensial",
+        competency: "Pemahaman Inferensial",
+        subcompetency: "Menafsirkan penyebab perubahan data berdasarkan catatan kaki tabel.",
+        indicator: "Menjelaskan penyebab lonjakan signifikan kunjungan Museum Nasional pada tahun 2025.",
+        stem: "Mengapa jumlah kunjungan pelajar ke Museum Nasional (Jakarta) mengalami penurunan drastis pada tahun 2024, lalu melonjak tajam menjadi 51.500 orang pada tahun 2025?",
+        instruction: "Pilih satu jawaban yang paling tepat.",
+        options: [
+          "Karena biaya tiket masuk Museum Nasional digratiskan khusus bagi pelajar dari luar Pulau Jawa pada 2025.",
+          "Karena pada 2024 sebagian ruang pamer ditutup untuk revitalisasi, lalu dibuka kembali dengan tata pamer imersif yang menarik minat pelajar.",
+          "Karena seluruh museum lain di Pulau Jawa ditutup sementara selama tahun ajaran 2025.",
+          "Karena lokasi Museum Geologi Bandung dipindahkan sementara ke Jakarta."
+        ],
+        correctAnswer: 1,
+        explanation: "Sesuai catatan kaki tabel, penurunan pada tahun 2024 disebabkan penutupan sebagian ruang pamer untuk proses revitalisasi dan tata pamer imersif sebelum dibuka kembali secara penuh pada akhir 2024."
+      },
+      {
+        id: 9,
+        stimulusId: 3,
+        type: "short", // Isian Singkat
+        category: "A. Pemahaman Tekstual",
+        competency: "Pemahaman Tekstual",
+        subcompetency: "Mengidentifikasi objek dengan capaian tertinggi pada tabel.",
+        indicator: "Menuliskan nama kota lokasi museum dengan total kunjungan pelajar tertinggi selama tiga tahun.",
+        stem: "Berdasarkan kolom <em>Total 3 Tahun</em> pada tabel, di kota manakah museum dengan total kunjungan rombongan pelajar tertinggi berada?",
+        instruction: "Ketik nama kotanya saja dengan ejaan yang tepat.",
+        acceptedAnswers: ["bandung", "kota bandung"],
+        displayKey: "Bandung",
+        explanation: "Museum dengan total kunjungan tertinggi selama 3 tahun adalah Museum Geologi (145.000 orang) yang berlokasi di Kota Bandung."
+      },
+
+      // --- STIMULUS 4 (SOAL 10-12) ---
+      {
+        id: 10,
+        stimulusId: 4,
+        type: "pg", // Pilihan Ganda Biasa
+        category: "B. Pemahaman Inferensial",
+        competency: "Pemahaman Inferensial",
+        subcompetency: "Menyimpulkan watak tokoh dan nilai moral dalam karya sastra.",
+        indicator: "Menyimpulkan karakter utama tokoh Laras berdasarkan tindakan dan dialog dalam cerpen.",
+        stem: "Watak tokoh <strong>Laras</strong> yang tergambar melalui tindakan dan dialognya dalam kutipan cerpen <em>Lentera di Dermaga Kecil</em> adalah ...",
+        instruction: "Pilih satu jawaban yang paling tepat.",
+        options: [
+          "Tinggi hati dan suka memamerkan kepandaiannya membaca di depan sepupunya.",
+          "Peduli terhadap sesama, berbakti kepada orang tua, dan tulus berbagi cahaya ilmu.",
+          "Mudah mengeluh karena listrik di kampungnya sering mengalami pemadaman bergilir.",
+          "Acuh tak acuh terhadap kondisi anak-anak kecil di sekitar dermaga Kampung Tanjung."
+        ],
+        correctAnswer: 1,
+        explanation: "Laras membantu ibunya menjemur ikan asin (berbakti), membawa tas berisi buku bacaan, serta menyalakan lentera surya untuk menuntun perahu ayahnya sekaligus membantu anak-anak SD belajar membaca saat listrik padam (peduli dan tulus)."
+      },
+      {
+        id: 11,
+        stimulusId: 4,
+        type: "pgk", // Pilihan Ganda Kompleks
+        category: "C. Evaluasi & Apresiasi",
+        competency: "Evaluasi & Apresiasi",
+        subcompetency: "Menganalisis unsur intrinsik dan gaya bahasa (majas) dalam cerpen.",
+        indicator: "Mengidentifikasi pernyataan yang tepat terkait latar suasana dan majas dalam kutipan cerpen.",
+        stem: "Cermati kembali kutipan cerpen <em>Lentera di Dermaga Kecil</em>! Manakah pernyataan yang tepat mengenai unsur pembangun cerpen tersebut?",
+        instruction: "Klik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+        options: [
+          "Kalimat 'Angin laut berembus pelan, seolah ikut mengamini ketulusan...' menggunakan majas personifikasi.",
+          "Cerpen tersebut menggunakan sudut pandang orang pertama pelaku utama dengan kata ganti 'aku'.",
+          "Latar tempat peristiwa terjadi di dermaga kayu Kampung Tanjung pada waktu menjelang senja.",
+          "Lentera surya memiliki makna simbolis sebagai semangat berbagi harapan dan ilmu di tengah keterbatasan."
+        ],
+        correctAnswer: [0, 2, 3],
+        explanation: "Opsi 1 benar karena angin laut digambarkan melakukan perbuatan manusia ('mengamini' = personifikasi). Opsi 2 salah karena cerpen menggunakan sudut pandang orang ketiga (nama tokoh Laras dan Bagas). Opsi 3 dan 4 benar sesuai latar dan simbolisme cerita."
+      },
+      {
+        id: 12,
+        stimulusId: 4,
+        type: "tf", // Benar / Salah
+        category: "B. Pemahaman Inferensial",
+        competency: "Pemahaman Inferensial",
+        subcompetency: "Menyimpulkan hubungan sebab-akibat peristiwa dalam cerita.",
+        indicator: "Menilai ketepatan simpulan peristiwa berdasarkan kutipan cerpen.",
+        stem: "Tentukan apakah pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong> berdasarkan isi kutipan cerpen tersebut!",
+        instruction: "Pilih Benar atau Salah untuk setiap pernyataan.",
+        statements: [
+          "Laras menyalakan lentera surya hanya untuk menunggu kepulangan ayahnya pada tengah malam.",
+          "Bagas awalnya mengira lentera yang dinyalakan Laras pada sore hari belum diperlukan.",
+          "Tiga anak SD datang ke dermaga membawa buku tulis karena memanfaatkan cahaya lentera Laras untuk belajar."
+        ],
+        correctAnswer: [false, true, true],
+        explanation: "1) Salah: Laras menegaskan lentera itu bukan cuma penanda perahu ayahnya, melainkan juga penerang bagi anak-anak SD untuk membaca. 2) Benar: Terlihat dari pertanyaan Bagas di paragraf kedua. 3) Benar: Terungkap pada paragraf ketiga."
+      },
+
+      // --- STIMULUS 5 (SOAL 13-15) ---
+      {
+        id: 13,
+        stimulusId: 5,
+        type: "pg", // Pilihan Ganda Biasa
+        category: "A. Pemahaman Tekstual",
+        competency: "Pemahaman Tekstual",
+        subcompetency: "Memadukan informasi dari teks visual (poster) dan teks eksposisi.",
+        indicator: "Menentukan alasan biologis pentingnya menjeda penggunaan gawai 60 menit sebelum tidur.",
+        stem: "Berdasarkan poster dan kutipan artikel kesehatan remaja, mengapa pelajar SMP dianjurkan melakukan jeda layar 60 menit sebelum tidur?",
+        instruction: "Pilih satu jawaban yang paling tepat.",
+        options: [
+          "Agar baterai ponsel tetap penuh saat digunakan bermain gim daring keesokan paginya.",
+          "Karena sinar biru gawai menghambat produksi hormon melatonin sehingga mengganggu kualitas tidur dan konsentrasi belajar.",
+          "Karena pelajar SMP hanya membutuhkan waktu tidur maksimal 6 jam setiap malam.",
+          "Agar siswa dapat mengganti waktu tidur malam dengan membaca media sosial hingga larut."
+        ],
+        correctAnswer: 1,
+        explanation: "Poster menjelaskan bahwa paparan sinar biru (blue light) menghambat hormon melatonin hingga 23%, sedangkan artikel menjelaskan kurang tidur menurunkan daya konsentrasi dan kemampuan mengingat pelajaran."
+      },
+      {
+        id: 14,
+        stimulusId: 5,
+        type: "pgk", // Pilihan Ganda Kompleks
+        category: "C. Evaluasi & Apresiasi",
+        competency: "Evaluasi & Apresiasi",
+        subcompetency: "Menilai kelayakan kebiasaan berdasarkan kriteria dalam teks.",
+        indicator: "Memilih kebiasaan malam hari yang sesuai dengan prinsip higiene tidur bagi pelajar SMP.",
+        stem: "Berdasarkan saran dokter pada kutipan artikel, kebiasaan manakah yang termasuk penerapan <strong>higiene tidur</strong> yang baik bagi pelajar SMP?",
+        instruction: "Klik pada setiap pilihan jawaban benar! Jawaban benar lebih dari satu.",
+        options: [
+          "Menetapkan jam tidur dan jam bangun yang teratur setiap hari termasuk akhir pekan.",
+          "Mengganti aktivitas menatap layar ponsel setelah pukul 21.00 WIB dengan membaca buku cetak.",
+          "Meredupkan pencahayaan kamar tidur menjelang waktu istirahat malam.",
+          "Menuntaskan seluruh linimasa media sosial di tempat tidur dengan lampu kamar menyala terang."
+        ],
+        correctAnswer: [0, 1, 2],
+        explanation: "Paragraf kedua artikel menyebutkan tiga contoh penerapan higiene tidur: menetapkan jadwal tidur konsisten, meredupkan lampu kamar, serta mengganti aktivitas menatap layar ponsel dengan membaca buku cetak atau menyiapkan perlengkapan sekolah."
+      },
+      {
+        id: 15,
+        stimulusId: 5,
+        type: "short", // Isian Singkat
+        category: "A. Pemahaman Tekstual",
+        competency: "Pemahaman Tekstual",
+        subcompetency: "Menemukan istilah khusus dalam teks kesehatan.",
+        indicator: "Menuliskan istilah yang digunakan untuk menyebut kondisi kekurangan waktu tidur pada remaja.",
+        stem: "Berdasarkan kutipan artikel kesehatan remaja, istilah bahasa Indonesia apakah yang digunakan untuk menyebut kondisi akibat kebiasaan tidur larut malam sehingga jam tidur berkurang?",
+        instruction: "Ketik dua kata istilah tersebut sesuai teks bacaan.",
+        acceptedAnswers: ["utang tidur", "hutang tidur"],
+        displayKey: "utang tidur",
+        explanation: "Pada kalimat pertama artikel tertulis: '...menjadi penyebab utama pelajar SMP mengalami utang tidur (sleep debt).'"
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE APLIKASI
+    // =========================================================================
+    const state = {
+      mode: null, // 'practice' | 'exam'
+      studentName: "Siswa SMP",
+      currentIndex: 0,
+      answers: {}, // { [questionId]: value }
+      flagged: {}, // { [questionId]: boolean }
+      checkedPractice: {}, // { [questionId]: boolean } khusus mode latihan
+      timerSeconds: 30 * 60,
+      timerInterval: null,
+      startTime: null,
+      pendingModalAction: null
+    };
+
+    // =========================================================================
+    // 4. FUNGSI MEMULAI SESI & NAVIGASI VIEW
+    // =========================================================================
+    function startSession(selectedMode) {
+      const nameInput = document.getElementById("student-name").value.trim();
+      state.studentName = nameInput || "Siswa SMP";
+      state.mode = selectedMode;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.flagged = {};
+      state.checkedPractice = {};
+      state.timerSeconds = 30 * 60;
+      state.startTime = Date.now();
+
+      // Atur UI Header
+      document.getElementById("view-lobby").classList.add("hidden");
+      document.getElementById("view-report").classList.add("hidden");
+      document.getElementById("view-quiz").classList.remove("hidden");
+
+      const activeControls = document.getElementById("active-header-controls");
+      activeControls.classList.remove("hidden");
+      activeControls.classList.add("flex");
+
+      const modeBadge = document.getElementById("mode-badge");
+      const timerBadge = document.getElementById("timer-badge");
+      const legendPractice = document.getElementById("legend-practice");
+
+      clearInterval(state.timerInterval);
+
+      if (selectedMode === "practice") {
+        modeBadge.textContent = "Mode Latihan";
+        modeBadge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+        timerBadge.classList.add("hidden");
+        timerBadge.classList.remove("flex");
+        legendPractice.classList.remove("hidden");
+        legendPractice.classList.add("flex");
+      } else {
+        modeBadge.textContent = "Mode Ujian";
+        modeBadge.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200";
+        timerBadge.classList.remove("hidden");
+        timerBadge.classList.add("flex");
+        legendPractice.classList.add("hidden");
+        legendPractice.classList.remove("flex");
+        startExamTimer();
+      }
+
+      renderNavGrid();
+      renderCurrentQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startExamTimer() {
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds--;
+        updateTimerDisplay();
+        if (state.timerSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          showToast("Waktu ujian telah habis! Menyusun rapor skor akhir...");
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const el = document.getElementById("timer-display");
+      el.textContent = formatted;
+
+      const badge = document.getElementById("timer-badge");
+      if (state.timerSeconds <= 180) {
+        badge.className = "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-300 font-mono animate-pulse";
+      } else {
+        badge.className = "flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-300 font-mono";
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDER NAVIGASI NOMOR SOAL & KONTEN SOAL AKTIF
+    // =========================================================================
+    function isQuestionAnswered(q) {
+      const ans = state.answers[q.id];
+      if (q.type === "pg") return typeof ans === "number";
+      if (q.type === "pgk") return Array.isArray(ans) && ans.length > 0;
+      if (q.type === "tf") return Array.isArray(ans) && ans.some(v => v === true || v === false);
+      if (q.type === "short") return typeof ans === "string" && ans.trim().length > 0;
+      return false;
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("question-nav-grid");
+      grid.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          state.currentIndex = idx;
+          renderCurrentQuestion();
+        };
+
+        let baseClass = "h-8 sm:h-9 rounded-lg font-display font-bold text-xs transition flex items-center justify-center border ";
+        const isCurrent = idx === state.currentIndex;
+        const isFlagged = !!state.flagged[q.id];
+        const answered = isQuestionAnswered(q);
+
+        if (state.mode === "practice" && state.checkedPractice[q.id]) {
+          const evalRes = evaluateQuestion(q);
+          if (evalRes.ratio === 1) {
+            baseClass += "bg-emerald-500 text-white border-emerald-600 ";
+          } else if (evalRes.ratio > 0) {
+            baseClass += "bg-amber-500 text-white border-amber-600 ";
+          } else {
+            baseClass += "bg-rose-500 text-white border-rose-600 ";
+          }
+        } else if (isFlagged) {
+          baseClass += "bg-amber-400 text-slate-900 border-amber-500 ";
+        } else if (answered) {
+          baseClass += "bg-brand-600 text-white border-brand-700 ";
+        } else {
+          baseClass += "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 ";
+        }
+
+        if (isCurrent) {
+          baseClass += "ring-2 ring-offset-1 ring-slate-900 scale-105 z-10 ";
+        }
+
+        btn.className = baseClass;
+        grid.appendChild(btn);
+      });
+    }
+
+    function getQuestionTypeLabel(type) {
+      switch (type) {
+        case "pg": return "Pilihan Ganda Biasa";
+        case "pgk": return "Pilihan Ganda Kompleks";
+        case "tf": return "Benar / Salah";
+        case "short": return "Isian Singkat";
+        default: return "Soal";
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const stim = STIMULI[q.stimulusId];
+
+      // Header Nomor & Tipe
+      document.getElementById("q-number-badge").textContent = `Soal No. ${q.id} / ${QUESTIONS.length}`;
+      document.getElementById("q-type-badge").textContent = getQuestionTypeLabel(q.type);
+      document.getElementById("flag-checkbox").checked = !!state.flagged[q.id];
+
+      // Kisi-Kisi (Tampilkan di Mode Latihan)
+      const kkBox = document.getElementById("kisi-kisi-box");
+      if (state.mode === "practice") {
+        kkBox.classList.remove("hidden");
+        document.getElementById("kk-category").textContent = q.category;
+        document.getElementById("kk-competency").textContent = `: ${q.competency}`;
+        document.getElementById("kk-subcompetency").textContent = `: ${q.subcompetency}`;
+        document.getElementById("kk-indicator").textContent = `: ${q.indicator}`;
+      } else {
+        kkBox.classList.add("hidden");
+      }
+
+      // Stimulus
+      document.getElementById("stimulus-tag").textContent = stim.label;
+      document.getElementById("stimulus-container").innerHTML = stim.html;
+
+      // Pertanyaan & Instruksi
+      document.getElementById("question-stem").innerHTML = q.stem;
+      document.getElementById("question-instruction").textContent = q.instruction;
+
+      // Render Input Jawaban sesuai Tipe Soal
+      renderAnswerInputs(q);
+
+      // Kontrol Mode Latihan (Cek Jawaban & Pembahasan)
+      const practiceBar = document.getElementById("practice-action-bar");
+      const expBox = document.getElementById("explanation-box");
+
+      if (state.mode === "practice") {
+        practiceBar.classList.remove("hidden");
+        if (state.checkedPractice[q.id]) {
+          showPracticeExplanation(q);
+        } else {
+          expBox.classList.add("hidden");
+        }
+      } else {
+        practiceBar.classList.add("hidden");
+        expBox.classList.add("hidden");
+      }
+
+      // Tombol Navigasi Bawah
+      document.getElementById("btn-prev").disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === QUESTIONS.length - 1;
+      const btnNext = document.getElementById("btn-next");
+      const btnFinish = document.getElementById("btn-finish");
+
+      if (isLast) {
+        btnNext.classList.add("hidden");
+        btnFinish.classList.remove("hidden");
+      } else {
+        btnNext.classList.remove("hidden");
+        btnFinish.classList.add("hidden");
+      }
+
+      renderNavGrid();
+    }
+
+    function renderAnswerInputs(q) {
+      const container = document.getElementById("answer-area");
+      container.innerHTML = "";
+      const isLocked = state.mode === "practice" && !!state.checkedPractice[q.id];
+
+      // 1. PILIHAN GANDA BIASA (RADIO)
+      if (q.type === "pg") {
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((optText, idx) => {
+          const selected = state.answers[q.id] === idx;
+          let cardStyle = "border-slate-200 bg-white hover:bg-slate-50 ";
+          if (isLocked) {
+            if (idx === q.correctAnswer) cardStyle = "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500 ";
+            else if (selected) cardStyle = "border-rose-400 bg-rose-50/80 ";
+            else cardStyle = "border-slate-200 bg-slate-50/60 opacity-75 ";
+          } else if (selected) {
+            cardStyle = "border-brand-500 bg-brand-50/60 ring-1 ring-brand-500 ";
+          }
+
+          const label = document.createElement("label");
+          label.className = `flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${cardStyle}`;
+          label.innerHTML = `
+            <input type="radio" name="q_${q.id}" value="${idx}" ${selected ? "checked" : ""} ${isLocked ? "disabled" : ""}
+              class="mt-1 w-4 h-4 text-brand-600 focus:ring-brand-500 border-slate-300" />
+            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+            <span class="text-xs sm:text-sm text-slate-800 leading-relaxed">${optText}</span>
+          `;
+          if (!isLocked) {
+            label.querySelector("input").addEventListener("change", () => {
+              state.answers[q.id] = idx;
+              renderAnswerInputs(q);
+              renderNavGrid();
+            });
+          }
+          container.appendChild(label);
+        });
+      }
+
+      // 2. PILIHAN GANDA KOMPLEKS (CHECKBOX)
+      else if (q.type === "pgk") {
+        const currentArr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+        q.options.forEach((optText, idx) => {
+          const checked = currentArr.includes(idx);
+          const isKey = q.correctAnswer.includes(idx);
+          let cardStyle = "border-slate-200 bg-white hover:bg-slate-50 ";
+
+          if (isLocked) {
+            if (isKey) cardStyle = "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500 ";
+            else if (checked && !isKey) cardStyle = "border-rose-400 bg-rose-50/80 ";
+            else cardStyle = "border-slate-200 bg-slate-50/60 opacity-75 ";
+          } else if (checked) {
+            cardStyle = "border-brand-500 bg-brand-50/60 ring-1 ring-brand-500 ";
+          }
+
+          const label = document.createElement("label");
+          label.className = `flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition select-none ${cardStyle}`;
+          label.innerHTML = `
+            <input type="checkbox" value="${idx}" ${checked ? "checked" : ""} ${isLocked ? "disabled" : ""}
+              class="mt-0.5 w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300" />
+            <span class="text-xs sm:text-sm text-slate-800 leading-relaxed flex-1">${optText}</span>
+            ${isLocked && isKey ? '<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Benar</span>' : ''}
+          `;
+          if (!isLocked) {
+            label.querySelector("input").addEventListener("change", (e) => {
+              let updated = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+              if (e.target.checked) {
+                if (!updated.includes(idx)) updated.push(idx);
+              } else {
+                updated = updated.filter(item => item !== idx);
+              }
+              state.answers[q.id] = updated;
+              renderAnswerInputs(q);
+              renderNavGrid();
+            });
+          }
+          container.appendChild(label);
+        });
+      }
+
+      // 3. BENAR / SALAH (MATRIKS PERNYATAAN)
+      else if (q.type === "tf") {
+        const currentArr = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [null, null, null];
+        const tableWrap = document.createElement("div");
+        tableWrap.className = "rounded-xl border border-slate-200 overflow-hidden bg-white";
+
+        let rowsHtml = "";
+        q.statements.forEach((stmt, idx) => {
+          const val = currentArr[idx];
+          const keyVal = q.correctAnswer[idx];
+          let rowBg = idx % 2 === 0 ? "bg-white" : "bg-slate-50/60";
+          if (isLocked) {
+            rowBg = val === keyVal ? "bg-emerald-50/70" : "bg-rose-50/70";
+          }
+
+          rowsHtml += `
+            <tr class="border-t border-slate-200 ${rowBg}">
+              <td class="p-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                ${stmt}
+                ${isLocked ? `<div class="mt-1 text-[11px] font-bold ${val === keyVal ? 'text-emerald-700' : 'text-rose-700'}">Kunci: ${keyVal ? 'Benar' : 'Salah'}</div>` : ''}
+              </td>
+              <td class="p-3 text-center w-20 sm:w-24">
+                <label class="inline-flex items-center justify-center p-2 rounded-lg cursor-pointer hover:bg-slate-200/60">
+                  <input type="radio" name="tf_${q.id}_${idx}" value="true" ${val === true ? "checked" : ""} ${isLocked ? "disabled" : ""}
+                    data-row="${idx}" data-val="true" class="w-4 h-4 text-brand-600 focus:ring-brand-500" />
+                </label>
+              </td>
+              <td class="p-3 text-center w-20 sm:w-24">
+                <label class="inline-flex items-center justify-center p-2 rounded-lg cursor-pointer hover:bg-slate-200/60">
+                  <input type="radio" name="tf_${q.id}_${idx}" value="false" ${val === false ? "checked" : ""} ${isLocked ? "disabled" : ""}
+                    data-row="${idx}" data-val="false" class="w-4 h-4 text-brand-600 focus:ring-brand-500" />
+                </label>
+              </td>
+            </tr>
+          `;
+        });
+
+        tableWrap.innerHTML = `
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="bg-slate-100 text-xs font-bold text-slate-700">
+                <th class="p-3">Pernyataan</th>
+                <th class="p-3 text-center">Benar</th>
+                <th class="p-3 text-center">Salah</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        `;
+
+        if (!isLocked) {
+          tableWrap.querySelectorAll("input[type=radio]").forEach(radio => {
+            radio.addEventListener("change", (e) => {
+              const rIdx = parseInt(e.target.getAttribute("data-row"), 10);
+              const boolVal = e.target.getAttribute("data-val") === "true";
+              const updated = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [null, null, null];
+              updated[rIdx] = boolVal;
+              state.answers[q.id] = updated;
+              renderNavGrid();
+            });
+          });
+        }
+
+        container.appendChild(tableWrap);
+      }
+
+      // 4. ISIAN SINGKAT
+      else if (q.type === "short") {
+        const currentText = typeof state.answers[q.id] === "string" ? state.answers[q.id] : "";
+        const wrap = document.createElement("div");
+        wrap.className = "max-w-md space-y-2";
+
+        let inputStyle = "border-slate-300 focus:ring-brand-500 focus:border-brand-500 bg-white ";
+        if (isLocked) {
+          const ev = evaluateQuestion(q);
+          inputStyle = ev.ratio === 1
+            ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold "
+            : "border-rose-400 bg-rose-50 text-rose-900 ";
+        }
+
+        wrap.innerHTML = `
+          <input type="text" id="short-input-${q.id}" value="${escapeHtml(currentText)}" ${isLocked ? "disabled" : ""}
+            placeholder="Ketik jawaban singkat Anda di sini..."
+            class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:ring-2 transition ${inputStyle}" />
+        `;
+
+        if (!isLocked) {
+          wrap.querySelector("input").addEventListener("input", (e) => {
+            state.answers[q.id] = e.target.value;
+            renderNavGrid();
+          });
+        }
+
+        container.appendChild(wrap);
+      }
+    }
+
+    // =========================================================================
+    // 6. EVALUASI JAWABAN & MODE LATIHAN (PEMBAHASAN INSTAN)
+    // =========================================================================
+    function evaluateQuestion(q) {
+      const ans = state.answers[q.id];
+
+      // PG Biasa
+      if (q.type === "pg") {
+        const isCorrect = ans === q.correctAnswer;
+        return { ratio: isCorrect ? 1 : 0, label: isCorrect ? "Benar" : "Salah" };
+      }
+
+      // PG Kompleks (Proporsional jika sebagian benar tanpa memilih pengecoh salah)
+      if (q.type === "pgk") {
+        if (!Array.isArray(ans) || ans.length === 0) return { ratio: 0, label: "Belum Dijawab" };
+        const keys = q.correctAnswer;
+        const rightPicked = ans.filter(x => keys.includes(x)).length;
+        const wrongPicked = ans.filter(x => !keys.includes(x)).length;
+
+        if (rightPicked === keys.length && wrongPicked === 0) {
+          return { ratio: 1, label: "Benar Sempurna" };
+        }
+        if (rightPicked > 0 && wrongPicked === 0) {
+          return { ratio: rightPicked / keys.length, label: "Benar Sebagian" };
+        }
+        return { ratio: 0, label: "Kurang Tepat" };
+      }
+
+      // Benar / Salah (Proporsional dari 3 pernyataan)
+      if (q.type === "tf") {
+        if (!Array.isArray(ans)) return { ratio: 0, label: "Belum Dijawab" };
+        let matches = 0;
+        q.correctAnswer.forEach((keyBool, i) => {
+          if (ans[i] === keyBool) matches++;
+        });
+        if (matches === q.correctAnswer.length) return { ratio: 1, label: "Benar Sempurna (3/3)" };
+        if (matches > 0) return { ratio: matches / q.correctAnswer.length, label: `Benar Sebagian (${matches}/3)` };
+        return { ratio: 0, label: "Salah (0/3)" };
+      }
+
+      // Isian Singkat
+      if (q.type === "short") {
+        if (typeof ans !== "string" || !ans.trim()) return { ratio: 0, label: "Belum Dijawab" };
+        const normalized = ans.trim().toLowerCase().replace(/\s+/g, " ");
+        const isMatch = q.acceptedAnswers.some(acc => acc.toLowerCase() === normalized);
+        return { ratio: isMatch ? 1 : 0, label: isMatch ? "Benar" : "Kurang Tepat" };
+      }
+
+      return { ratio: 0, label: "Salah" };
+    }
+
+    function formatCorrectKeyText(q) {
+      if (q.type === "pg") {
+        const letters = ["A", "B", "C", "D"];
+        return `${letters[q.correctAnswer]}. ${q.options[q.correctAnswer]}`;
+      }
+      if (q.type === "pgk") {
+        return q.correctAnswer.map(idx => `• ${q.options[idx]}`).join("<br/>");
+      }
+      if (q.type === "tf") {
+        return q.statements.map((st, i) => `${i + 1}. <strong>${q.correctAnswer[i] ? "Benar" : "Salah"}</strong> — ${st}`).join("<br/>");
+      }
+      if (q.type === "short") {
+        return q.displayKey;
+      }
+      return "-";
+    }
+
+    function checkPracticeAnswer() {
+      const q = QUESTIONS[state.currentIndex];
+      if (!isQuestionAnswered(q)) {
+        showToast("Silakan pilih atau ketik jawabanmu terlebih dahulu!");
+        return;
+      }
+      state.checkedPractice[q.id] = true;
+      renderCurrentQuestion();
+    }
+
+    function showPracticeExplanation(q) {
+      const evalRes = evaluateQuestion(q);
+      const expBox = document.getElementById("explanation-box");
+      const statusEl = document.getElementById("explanation-status");
+      const chipEl = document.getElementById("explanation-score-chip");
+
+      expBox.classList.remove("hidden", "border-emerald-300", "bg-emerald-50/70", "border-amber-300", "bg-amber-50/70", "border-rose-300", "bg-rose-50/70");
+
+      if (evalRes.ratio === 1) {
+        expBox.classList.add("border-emerald-300", "bg-emerald-50/70");
+        statusEl.innerHTML = `<span class="text-emerald-700">✓ Jawaban Kamu Tepat!</span>`;
+        chipEl.textContent = "Poin Penuh";
+        chipEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white";
+      } else if (evalRes.ratio > 0) {
+        expBox.classList.add("border-amber-300", "bg-amber-50/70");
+        statusEl.innerHTML = `<span class="text-amber-800">◐ ${evalRes.label}</span>`;
+        chipEl.textContent = `Skor Parsial (${Math.round(evalRes.ratio * 100)}%)`;
+        chipEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500 text-white";
+      } else {
+        expBox.classList.add("border-rose-300", "bg-rose-50/70");
+        statusEl.innerHTML = `<span class="text-rose-700">✕ Jawaban Belum Tepat</span>`;
+        chipEl.textContent = "0 Poin";
+        chipEl.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white";
+      }
+
+      document.getElementById("explanation-key").innerHTML = formatCorrectKeyText(q);
+      document.getElementById("explanation-text").textContent = q.explanation;
+    }
+
+    function toggleFlag() {
+      const q = QUESTIONS[state.currentIndex];
+      state.flagged[q.id] = document.getElementById("flag-checkbox").checked;
+      renderNavGrid();
+    }
+
+    function navigateQuestion(step) {
+      const nextIdx = state.currentIndex + step;
+      if (nextIdx >= 0 && nextIdx < QUESTIONS.length) {
+        state.currentIndex = nextIdx;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // =========================================================================
+    // 7. RAPOR SKOR AKHIR & ANALISIS KOMPETENSI
+    // =========================================================================
+    function finishSession() {
+      clearInterval(state.timerInterval);
+
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+      const eMin = Math.floor(elapsedSec / 60);
+      const eSec = elapsedSec % 60;
+
+      let totalPoints = 0;
+      let countPerfect = 0;
+      let countPartial = 0;
+      let countWrong = 0;
+
+      const compStats = {
+        "Pemahaman Tekstual": { earned: 0, max: 0 },
+        "Pemahaman Inferensial": { earned: 0, max: 0 },
+        "Evaluasi & Apresiasi": { earned: 0, max: 0 }
+      };
+
+      const reviewList = document.getElementById("report-review-list");
+      reviewList.innerHTML = "";
+
+      QUESTIONS.forEach((q) => {
+        const res = evaluateQuestion(q);
+        totalPoints += res.ratio;
+
+        if (res.ratio === 1) countPerfect++;
+        else if (res.ratio > 0) countPartial++;
+        else countWrong++;
+
+        if (compStats[q.competency]) {
+          compStats[q.competency].earned += res.ratio;
+          compStats[q.competency].max += 1;
+        }
+
+        // Bangun kartu review tiap soal
+        const userAnsText = formatUserAnswerText(q);
+        const keyAnsText = formatCorrectKeyText(q);
+        let badgeColor = res.ratio === 1
+          ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+          : res.ratio > 0
+            ? "bg-amber-100 text-amber-800 border-amber-300"
+            : "bg-rose-100 text-rose-800 border-rose-300";
+
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-2.5";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-white font-bold text-xs">No. ${q.id}</span>
+              <span class="text-xs font-semibold text-slate-600">${q.category} • ${getQuestionTypeLabel(q.type)}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${badgeColor}">${res.label}</span>
+          </div>
+          <div class="text-xs text-emerald-900 bg-emerald-50/80 border border-emerald-200 rounded-lg px-3 py-2">
+            <strong>Kisi-Kisi:</strong> ${q.subcompetency} (${q.indicator})
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-900">${q.stem}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <div class="font-bold text-slate-500 mb-1">Jawaban Kamu:</div>
+              <div class="text-slate-800">${userAnsText}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200">
+              <div class="font-bold text-emerald-800 mb-1">Kunci Jawaban:</div>
+              <div class="text-emerald-950">${keyAnsText}</div>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 bg-white rounded-xl p-3 border border-slate-200 leading-relaxed">
+            <strong class="text-slate-900">Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      const finalScore = Math.round((totalPoints / QUESTIONS.length) * 100);
+      let predicate = "Perlu Pendampingan Belajar";
+      if (finalScore >= 86) predicate = "Sangat Baik (Mahir Literasi)";
+      else if (finalScore >= 71) predicate = "Baik (Cakap Literasi)";
+      else if (finalScore >= 56) predicate = "Cukup (Berkembang)";
+
+      // Isi Header & Statistik Rapor
+      document.getElementById("report-student-name").textContent = `Peserta: ${state.studentName}`;
+      document.getElementById("report-mode-info").textContent = `Mode: ${state.mode === "exam" ? "Simulasi Ujian TKA" : "Mode Latihan Mandiri"} • Bahasa Indonesia SMP`;
+      document.getElementById("report-total-score").textContent = finalScore;
+      document.getElementById("report-predicate").textContent = `Predikat: ${predicate}`;
+
+      document.getElementById("stat-correct").textContent = countPerfect;
+      document.getElementById("stat-partial").textContent = countPartial;
+      document.getElementById("stat-wrong").textContent = countWrong;
+      document.getElementById("stat-time").textContent = `${eMin}m ${eSec}d`;
+
+      // Render Bar Penguasaan Kompetensi
+      const compContainer = document.getElementById("competency-breakdown");
+      compContainer.innerHTML = "";
+      Object.entries(compStats).forEach(([compName, data]) => {
+        const pct = data.max > 0 ? Math.round((data.earned / data.max) * 100) : 0;
+        let barColor = pct >= 75 ? "bg-emerald-500" : pct >= 50 ? "bg-amber-500" : "bg-rose-500";
+        compContainer.innerHTML += `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+              <span>${compName}</span>
+              <span>${pct}% (${data.earned.toFixed(1)} / ${data.max} poin)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Tampilkan View Rapor
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-report").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatUserAnswerText(q) {
+      const ans = state.answers[q.id];
+      if (!isQuestionAnswered(q)) return "<span class='italic text-slate-400'>Tidak dijawab</span>";
+
+      if (q.type === "pg") {
+        const letters = ["A", "B", "C", "D"];
+        return `${letters[ans]}. ${q.options[ans]}`;
+      }
+      if (q.type === "pgk") {
+        return ans.map(idx => `• ${q.options[idx]}`).join("<br/>");
+      }
+      if (q.type === "tf") {
+        return q.statements.map((st, i) => {
+          const v = ans[i];
+          const label = v === true ? "Benar" : v === false ? "Salah" : "Kosong";
+          return `${i + 1}. <strong>${label}</strong>`;
+        }).join(" | ");
+      }
+      if (q.type === "short") {
+        return escapeHtml(ans);
+      }
+      return "-";
+    }
+
+    function toggleReviewList() {
+      const box = document.getElementById("report-review-container");
+      const btn = document.getElementById("btn-toggle-review");
+      if (box.classList.contains("hidden")) {
+        box.classList.remove("hidden");
+        btn.textContent = "Sembunyikan Pembahasan Lengkap";
+      } else {
+        box.classList.add("hidden");
+        btn.textContent = "Tampilkan Pembahasan Lengkap";
+      }
+    }
+
+    // =========================================================================
+    // 8. MODAL KONFIRMASI AMAN & UTILITAS
+    // =========================================================================
+    function openConfirmModal(actionType) {
+      state.pendingModalAction = actionType;
+      const modal = document.getElementById("custom-modal");
+      const title = document.getElementById("modal-title");
+      const msg = document.getElementById("modal-message");
+      const confirmBtn = document.getElementById("modal-confirm-btn");
+
+      if (actionType === "finish") {
+        const unansweredCount = QUESTIONS.filter(q => !isQuestionAnswered(q)).length;
+        title.textContent = "Selesaikan Sesi Sekarang?";
+        msg.textContent = unansweredCount > 0
+          ? `Masih ada ${unansweredCount} soal yang belum dijawab. Apakah Anda yakin ingin mengakhiri sesi dan melihat skor akhir?`
+          : "Semua 15 soal sudah terisi. Klik 'Ya, Lanjutkan' untuk melihat rapor skor akhir dan pembahasan.";
+        confirmBtn.className = "px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm transition";
+      } else if (actionType === "reset") {
+        title.textContent = "Reset Semua Jawaban?";
+        msg.textContent = "Seluruh jawaban dan tanda ragu-ragu pada sesi ini akan dihapus dan dimulai dari awal.";
+        confirmBtn.className = "px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm transition";
+      } else if (actionType === "switch") {
+        title.textContent = "Kembali ke Pilihan Mode?";
+        msg.textContent = "Progres pengerjaan saat ini akan dihentikan dan Anda akan kembali ke halaman utama pemilihan mode.";
+        confirmBtn.className = "px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm transition";
+      }
+
+      confirmBtn.onclick = () => {
+        const act = state.pendingModalAction;
+        closeConfirmModal();
+        if (act === "finish") finishSession();
+        else if (act === "reset") startSession(state.mode);
+        else if (act === "switch") goHome();
+      };
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("custom-modal").classList.add("hidden");
+      state.pendingModalAction = null;
+    }
+
+    function restartCurrentMode() {
+      startSession(state.mode || "practice");
+    }
+
+    function goHome() {
+      clearInterval(state.timerInterval);
+      document.getElementById("view-quiz").classList.add("hidden");
+      document.getElementById("view-report").classList.add("hidden");
+      document.getElementById("active-header-controls").classList.add("hidden");
+      document.getElementById("active-header-controls").classList.remove("flex");
+      document.getElementById("view-lobby").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast-box");
+      toast.textContent = text;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
